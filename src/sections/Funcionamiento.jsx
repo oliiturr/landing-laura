@@ -1,8 +1,9 @@
-import { Check, Video, Clock, FileText } from 'lucide-react';
+import { Check, Video, Clock, FileText, DollarSign } from 'lucide-react';
 
 const datos = [
   { Icon: Video, titulo: 'Modalidad', texto: '100% online (videollamada).' },
   { Icon: Clock, titulo: 'Duración', texto: '45 minutos, máximo 1 hora.' },
+  { Icon: DollarSign, titulo: 'Valor', texto: '70.000' },
   { Icon: FileText, titulo: 'Incluye', texto: 'Escucha, aclaración de dudas y posibles pasos a seguir.' },
   { Icon: Check, titulo: 'Horarios disponibles', texto: 'Mañana (8:30 a 12:30) y tarde (16:30 a 19:30).' },
 ];

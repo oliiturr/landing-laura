@@ -82,15 +82,16 @@ export default function FormularioModal({ isOpen, onClose }) {
     setLoading(true);
     const datos = { nombre, whatsapp: `+549${whatsapp}`, motivo, horario };
 
-    try {
-      // 1. Guardar en Firestore
-      await addDoc(collection(db, 'clientes'), { ...datos, creado: Timestamp.now() });
-    } catch (err) {
-      console.error(err);
-      setError('Hubo un problema al enviar el formulario. Probá de nuevo.');
-      setLoading(false);
-      return;
-    }
+    let referencia;
+try {
+  const doc = await addDoc(collection(db, 'clientes'), { ...datos, creado: Timestamp.now() });
+  referencia = doc.id;
+} catch (err) {
+  console.error(err);
+  setError('Hubo un problema al enviar el formulario. Probá de nuevo.');
+  setLoading(false);
+  return;
+}
 
     try {
       // 2. Avisar por Formspree
@@ -106,7 +107,22 @@ export default function FormularioModal({ isOpen, onClose }) {
     }
 
     // 3. Redirigir al pago
-    window.location.href = 'https://mpago.la/2hZpkou';
+    // 3. Crear el pago y redirigir
+try {
+  
+  const res = await fetch('/api/crear-preferencia', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ referencia }),
+  });
+  if (!res.ok) throw new Error(`Error ${res.status}`);
+  const { url } = await res.json();
+  window.location.href = url;
+} catch (err) {
+  console.error(err);
+  setError('No pudimos iniciar el pago. Probá de nuevo.');
+  setLoading(false);
+}
   };
 
   return (
@@ -182,7 +198,7 @@ export default function FormularioModal({ isOpen, onClose }) {
                   {horarios.map((h) => (
                     <label key={h}
                       className={`cursor-pointer rounded-xl border p-3 text-center text-sm transition focus-within:ring-2 focus-within:ring-[#604346]/40 ${
-                        form.horario === h ? 'border-[#604346] bg-[#604346] text-white' : 'border-[#c7a8a2] bg-white'
+                        form.horario === h ? 'border-[#604346] bg-[#e7c9bc]' : 'border-[#c7a8a2] bg-white'
                       }`}>
                       <input type="radio" name="horario" value={h} checked={form.horario === h}
                         onChange={cambiar('horario')} className="sr-only" />
@@ -195,13 +211,13 @@ export default function FormularioModal({ isOpen, onClose }) {
               {error && (
                 <p role="alert" className="rounded-xl bg-red-50 p-3 text-center text-sm text-red-700">{error}</p>
               )}
+              <p className="text-center text-xs">Valor $70.000, abonas con el link de pago y te redirige a WhatsApp para completar la reserva de la videollamada. Si necesitas reprogramar, avisame con 24hs de anticipación.</p>
 
               <button type="submit" disabled={loading}
                 className="w-full rounded-full bg-[#604346] px-6 py-4 font-bold text-white transition hover:bg-[#442f2d] disabled:cursor-not-allowed disabled:opacity-60">
                 {loading ? 'Procesando...' : 'Confirmar consulta y abonar'}
               </button>
 
-              <p className="text-center text-xs">Luego del pago, se te redireccionará a WhatsApp.</p>
             </form>
           </motion.div>
         </motion.div>

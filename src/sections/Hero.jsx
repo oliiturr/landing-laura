@@ -9,13 +9,13 @@ export default function Hero({ onOpenModal }) {
     >
       <div className="max-w-3xl text-center text-white">
         <p className="mb-4 text-xs sm:text-sm uppercase tracking-[0.2em]">
-          Maria Laura Ballés · Abogada
+          Laura Ballés · Abogada
         </p>
         <h1 className="font-montserrat font-semibold text-3xl sm:text-4xl md:text-5xl leading-tight">
           Consultas Legales Online sobre Familia y Sucesiones
         </h1>
         <p className="mt-5 text-base sm:text-lg max-w-xl mx-auto">
-          Con un enfoque humano, para que encuentres claridad y soluciones en momentos importantes de tu vida.
+          Te explico tus derechos y tus opciones, con claridad, para que decidas con tranquilidad.
         </p>
         <button
           type="button"

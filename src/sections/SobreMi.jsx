@@ -10,7 +10,7 @@ export default function SobreMi() {
         <div>
           <h2 className="font-montserrat font-semibold text-2xl md:text-4xl mb-4">Sobre mí</h2>
           <p className="text-base sm:text-lg leading-relaxed">
-            Soy Maria Laura, abogada especializada en derecho de familia y sucesiones. Acompaño a personas como vos a resolver conflictos familiares con un enfoque humano y cercano, para que puedas avanzar con claridad y seguridad.
+            Soy Laura Balles, abogada, con más de 20 años de experiencia resolviendo conflictos familiares. Te acompaño en divorcios, sucesiones y otros temas de familia con un enfoque humano y cercano: te explico cada paso con palabras simples para que avances con claridad y seguridad.
           </p>
         </div>
       </div>

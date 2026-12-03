@@ -14,10 +14,10 @@ export default function ComoAyudo() {
     <section className="px-5 py-16 sm:py-24 bg-[#f6ece7] text-[#442f2d]">
       <div className="max-w-5xl mx-auto">
         <h2 className="text-center font-montserrat font-semibold text-2xl md:text-4xl mb-4">
-          ¿Cómo puedo ayudarte?
+          Mis Servicios
         </h2>
         <p className="max-w-xl mx-auto mb-10 text-center leading-relaxed">
-          Si estás atravesando un momento difícil y no sabés por dónde empezar, puedo ayudarte a entender tus derechos y tus opciones para que tomes decisiones con tranquilidad.
+          Si estás atravesando un momento difícil y no sabés por dónde empezar, acá podés ordenar tus dudas y conocer tus opciones antes de decidir.
         </p>
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {temas.map(({ Icon, texto }) => (

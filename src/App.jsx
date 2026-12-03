@@ -14,7 +14,7 @@ export default function App() {
       <Hero onOpenModal={() => setShowModal(true)} />
       <ComoAyudo />
       <SobreMi />
-      <Funcionamiento />
+      <Funcionamiento onOpenModal={() => setShowModal(true)}/>
       <FormularioModal isOpen={showModal} onClose={() => setShowModal(false)} />
       <Footer />
     </div>
