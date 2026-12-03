@@ -1,29 +1,25 @@
-import { InstagramIcon, Phone } from 'lucide-react';
+import { InstagramIcon } from 'lucide-react';
+
+const enlace = 'inline-flex items-center gap-2 rounded-full border border-white/40 px-5 py-2 hover:bg-white/10 transition';
 
 export default function Footer() {
   return (
-    <footer className="py-8 px-4 text-center text-sm bg-[#604346] text-white space-y-2">
-      <p>Maria Laura Ballés, abogada en familia y sucesiones.</p>
-      <div className="flex justify-center gap-4">
-        <a href="https://wa.me/5493541680585" target="_blank" rel="noopener noreferrer">
-          <Phone />
-        </a>
-        <a href="https://instagram.com/abogadalauraballes" target="_blank" rel="noopener noreferrer">
-          <InstagramIcon />
+    <footer className="px-5 py-10 text-center text-sm bg-[#604346] text-white space-y-5">
+      <p className="text-base">Maria Laura Ballés, abogada en familia y sucesiones.</p>
+      <div className="flex flex-wrap justify-center gap-3">
+        <a className={enlace} href="https://instagram.com/abogadalauraballes" target="_blank" rel="noopener noreferrer">
+          <InstagramIcon className="w-4 h-4" aria-hidden="true" /> Instagram
         </a>
       </div>
-      <p className='mb-10'>Consultas online, no constituye relación abogado-cliente hasta confirmación de servicios.</p>
-      <p className="text-white text-xs sm:text-sm text-center mt-4">
-  App web desarrollada por{" "}
-  <a
-    href="https://www.instagram.com/lituweb"
-    target="_blank"
-    rel="noopener noreferrer"
-    className="font-semibold text-white hover:text-gray-100 underline"
-  >
-    @lituweb
-  </a>
-</p>
+      <p className="max-w-md mx-auto text-white/80">
+        Consultas online, no constituye relación abogado-cliente hasta confirmación de servicios.
+      </p>
+      <p className="text-xs text-white/80">
+        App web desarrollada por{' '}
+        <a href="https://www.instagram.com/lituweb" target="_blank" rel="noopener noreferrer" className="font-semibold underline">
+          @lituweb
+        </a>
+      </p>
     </footer>
   );
 }
